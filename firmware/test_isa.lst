@@ -1,0 +1,55 @@
+0x00  00a00093  addi x1,  x0, 10          # x1  = 10
+0x04  00300113  addi x2,  x0, 3           # x2  = 3
+0x08  002081b3  add  x3,  x1, x2          # x3  = 13
+0x0C  40208233  sub  x4,  x1, x2          # x4  = 7
+0x10  0020f2b3  and  x5,  x1, x2          # x5  = 10 & 3  = 2
+0x14  0020e333  or   x6,  x1, x2          # x6  = 10 | 3  = 11
+0x18  0020c3b3  xor  x7,  x1, x2          # x7  = 10 ^ 3  = 9
+0x1C  00112433  slt  x8,  x2, x1          # x8  = (3 < 10) = 1
+0x20  ffb00493  addi x9,  x0, -5          # x9  = -5 (0xFFFFFFFB)
+0x24  0014a533  slt  x10, x9, x1          # x10 = (-5 < 10) = 1  (signed compare)
+0x28  0090a5b3  slt  x11, x1, x9          # x11 = (10 < -5) = 0
+0x2C  06408613  addi x12, x1, 100         # x12 = 110
+0x30  0060f693  andi x13, x1, 6           # x13 = 10 & 6 = 2
+0x34  0050e713  ori  x14, x1, 5           # x14 = 10 | 5 = 15
+0x38  123457b7  lui  x15, 0x12345         # x15 = 0x12345000
+0x3C  fffff837  lui  x16, 0xFFFFF         # x16 = 0xFFFFF000
+0x40  00708013  addi x0,  x1, 7           # tries to write 17 into x0
+0x44  001008b3  add  x17, x0, x1          # x17 = 0 + 10 = 10 (x0 still reads 0)
+0x48  00302023  sw   x3,  0(x0)           # mem[0] = 13
+0x4C  00402223  sw   x4,  4(x0)           # mem[1] = 7
+0x50  00502423  sw   x5,  8(x0)           # mem[2] = 2
+0x54  00002903  lw   x18, 0(x0)           # x18 = 13
+0x58  00402983  lw   x19, 4(x0)           # x19 = 7
+0x5C  00802b03  lw   x22, 8(x0)           # x22 = 2
+0x60  01000a13  addi x20, x0, 16          # x20 = 16 (base register)
+0x64  fe6a2e23  sw   x6,  -4(x20)         # address 16-4 = 12 -> mem[3] = 11 (negative offset)
+0x68  00c02a83  lw   x21, 12(x0)          # x21 = 11
+0x6C  00000b93  addi x23, x0, 0
+0x70  00108463  beq  x1,  x1, beq_t       # 10 == 10 -> taken, skips next instruction
+0x74  06300b93  addi x23, x0, 99          # must be skipped
+0x78  001b8b93  beq_t:  addi x23, x23, 1          # x23 = 1
+0x7C  00000c13  addi x24, x0, 0
+0x80  00208463  beq  x1,  x2, beq_n       # 10 != 3 -> not taken
+0x84  005c0c13  addi x24, x24, 5          # executed: x24 = 5
+0x88  001c0c13  beq_n:  addi x24, x24, 1          # x24 = 6
+0x8C  00000c93  addi x25, x0, 0
+0x90  00209463  bne  x1,  x2, bne_t       # 10 != 3 -> taken
+0x94  06300c93  addi x25, x0, 99          # must be skipped
+0x98  001c8c93  bne_t:  addi x25, x25, 1          # x25 = 1
+0x9C  00000d13  addi x26, x0, 0
+0xA0  00109463  bne  x1,  x1, bne_n       # 10 == 10 -> not taken
+0xA4  005d0d13  addi x26, x26, 5          # executed: x26 = 5
+0xA8  001d0d13  bne_n:  addi x26, x26, 1          # x26 = 6
+0xAC  00000d93  addi x27, x0, 0           # counter
+0xB0  001d8d93  loop:   addi x27, x27, 1
+0xB4  fe2d9ee3  bne  x27, x2, loop        # loops until x27 == 3 (x2 = 3)
+0xB8  00800eef  jal  x29, jal_t           # x29 = address of this jal + 4
+0xBC  06300f13  addi x30, x0, 99          # must be skipped
+0xC0  001f0f13  jal_t:  addi x30, x30, 1          # x30 = 1
+0xC4  00209fb3  .word 0x00209FB3          # sll  x31, x1, x2   (unsupported R-type funct3)
+0xC8  02209fb3  .word 0x02209FB3          # mul  x31, x1, x2   (funct7 = 0000001, unsupported)
+0xCC  00000f83  .word 0x00000F83          # lb   x31, 0(x0)    (unsupported load width)
+0xD0  00100823  .word 0x00100823          # sb   x1, 16(x0)    (unsupported store width)
+0xD4  0050af93  .word 0x0050AF93          # slti x31, x1, 5    (unsupported OP-IMM funct3)
+0xD8  0000006f  done:   jal  x0, done

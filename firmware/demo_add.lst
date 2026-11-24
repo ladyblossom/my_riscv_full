@@ -1,0 +1,6 @@
+0x00  00a00093  addi x1, x0, 10           # x1 = 10
+0x04  00300113  addi x2, x0, 3            # x2 = 3
+0x08  002081b3  add  x3, x1, x2           # x3 = 13  (the ADD we trace)
+0x0C  10000213  addi x4, x0, 0x100        # x4 = LED address
+0x10  00322023  sw   x3, 0(x4)            # LED register = 13 (0x0D)
+0x14  0000006f  done:   jal  x0, done

@@ -1,0 +1,21 @@
+0x00  00d00193  addi x3,  x0, 13
+0x04  00302023  sw   x3,  0(x0)           # mem[0] = 13
+0x08  00a00093  addi x1,  x0, 10
+0x0C  12345a37  lui  x20, 0x12345
+0x10  05aa6a13  ori  x20, x20, 0x5A       # x20 = 0x1234505A
+0x14  11402023  sw   x20, 0x100(x0)       # LED register = low 8 bits = 0x5A
+0x18  15500493  addi x9,  x0, 0x155
+0x1C  10902023  sw   x9,  0x100(x0)       # LED register = 0x55 (0x155 truncated to 8 bits)
+0x20  20102023  sw   x1,  0x200(x0)       # address 0x200: outside every region
+0x24  00102123  sw   x1,  2(x0)           # misaligned address
+0x28  10102223  sw   x1,  0x104(x0)       # just above the LED register: invalid
+0x2C  0e102e23  sw   x1,  252(x0)         # address 0xFC -> mem[63] = 10
+0x30  0fc02203  lw   x4,  252(x0)         # x4 = 10
+0x34  04d00293  addi x5,  x0, 77
+0x38  20002283  lw   x5,  0x200(x0)       # x5 = 0
+0x3C  04d00313  addi x6,  x0, 77
+0x40  00202303  lw   x6,  2(x0)           # misaligned: x6 = 0
+0x44  04d00393  addi x7,  x0, 77
+0x48  10002383  lw   x7,  0x100(x0)       # LED register is write-only: x7 = 0
+0x4C  00002403  lw   x8,  0(x0)           # x8 = 13 (mem[0] was not overwritten)
+0x50  0000006f  done:   jal  x0, done

@@ -1,0 +1,6 @@
+*.vcd
+*.vvp
+*.out
+*.log
+__pycache__/
+*:Zone.Identifier
