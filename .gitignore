@@ -4,3 +4,7 @@
 *.log
 __pycache__/
 *:Zone.Identifier
+
+# Keep simulation waveforms as project evidence
+!sim/waves/
+!sim/waves/*.vcd
