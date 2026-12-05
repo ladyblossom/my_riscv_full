@@ -1,0 +1,15 @@
+
+24. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\imm_gen.\imm' from process `\imm_gen.$proc$/workspace/my_riscv_full/rtl/imm_gen.v:16$169'.
+No latch inferred for signal `\alu.\result' from process `\alu.$proc$/workspace/my_riscv_full/rtl/alu.v:25$37'.
+No latch inferred for signal `\alu.\temp' from process `\alu.$proc$/workspace/my_riscv_full/rtl/alu.v:25$37'.
+No latch inferred for signal `\riscv_core.\wb_data' from process `\riscv_core.$proc$/workspace/my_riscv_full/rtl/riscv_core.v:97$32'.
+No latch inferred for signal `\control_unit.\reg_write' from process `\control_unit.$proc$/workspace/my_riscv_full/rtl/control_unit.v:45$170'.
+No latch inferred for signal `\control_unit.\alu_src' from process `\control_unit.$proc$/workspace/my_riscv_full/rtl/control_unit.v:45$170'.
+No latch inferred for signal `\control_unit.\mem_write' from process `\control_unit.$proc$/workspace/my_riscv_full/rtl/control_unit.v:45$170'.
+No latch inferred for signal `\control_unit.\branch_eq' from process `\control_unit.$proc$/workspace/my_riscv_full/rtl/control_unit.v:45$170'.
+No latch inferred for signal `\control_unit.\branch_ne' from process `\control_unit.$proc$/workspace/my_riscv_full/rtl/control_unit.v:45$170'.
+No latch inferred for signal `\control_unit.\jump' from process `\control_unit.$proc$/workspace/my_riscv_full/rtl/control_unit.v:45$170'.
+No latch inferred for signal `\control_unit.\wb_sel' from process `\control_unit.$proc$/workspace/my_riscv_full/rtl/control_unit.v:45$170'.
+No latch inferred for signal `\control_unit.\alu_ctrl' from process `\control_unit.$proc$/workspace/my_riscv_full/rtl/control_unit.v:45$170'.
+No latch inferred for signal `\control_unit.\illegal' from process `\control_unit.$proc$/workspace/my_riscv_full/rtl/control_unit.v:45$170'.
