@@ -1,0 +1,24 @@
+meta:
+  version: 3
+
+DESIGN_NAME: riscv_top
+
+VERILOG_FILES:
+  - dir::../rtl/alu.v
+  - dir::../rtl/control_unit.v
+  - dir::../rtl/data_mem.v
+  - dir::../rtl/imm_gen.v
+  - dir::../rtl/instr_mem.v
+  - dir::../rtl/pc_unit.v
+  - dir::../rtl/regfile.v
+  - dir::../rtl/riscv_core.v
+  - dir::../rtl/riscv_top.v
+
+VERILOG_DEFINES:
+  - SYNTHESIS
+
+CLOCK_PORT: clk
+CLOCK_PERIOD: 25
+
+FP_CORE_UTIL: 30
+PL_TARGET_DENSITY_PCT: 40

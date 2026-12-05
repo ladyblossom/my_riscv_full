@@ -8,3 +8,28 @@ __pycache__/
 # Keep simulation waveforms as project evidence
 !sim/waves/
 !sim/waves/*.vcd
+
+# Vivado generated files
+*.jou
+*.str
+*.wdb
+*.dcp
+*.pb
+*.rpx
+.Xil/
+.cache/
+.hw/
+.ip_user_files/
+.ioplanning/
+*.runs/
+
+# Intermediate ASIC runs and backups
+asic/runs/
+backup_before_timing_fix/
+firmware 1/
+
+# Temporary inspection output
+asic_inspection.txt
+
+# Keep the imported checkpoint required by the Vivado project
+!fpga/vivado/RISCV_ZYBO/RISCV_ZYBO.srcs/utils_1/imports/synth_1/fpga_top.dcp

@@ -1,0 +1,1066 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date         : Fri Dec  4 18:54:19 2026
+| Host         : Faiza running 64-bit major release  (build 9200)
+| Command      : report_timing -delay_type max -max_paths 20 -path_type full -file C:/Users/OMEN/school/EDA/TPs/RISCV_ZYBO/reports/critical_paths_20.rpt
+| Design       : fpga_top
+| Device       : 7z010-clg400
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.056ns  (required time - arrival time)
+  Source:                 u_cpu/u_core/u_pc/pc_reg[12]/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk_pin  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            u_cpu/u_dmem/mem_reg_0_63_29_29/SP/I
+                            (rising edge-triggered cell RAMS64E clocked by sys_clk_pin  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (sys_clk_pin rise@8.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        7.440ns  (logic 1.200ns (16.129%)  route 6.240ns (83.871%))
+  Logic Levels:           6  (LUT3=1 LUT4=1 LUT6=4)
+  Clock Path Skew:        -0.141ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.877ns = ( 12.877 - 8.000 ) 
+    Source Clock Delay      (SCD):    5.409ns
+    Clock Pessimism Removal (CPR):    0.391ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  <hidden>
+                         propagated clock network latency
+                                                      5.409     5.409    <hidden>
+    SLICE_X43Y52         FDRE                         0.000     5.409 r  u_cpu/u_core/u_pc/pc_reg[12]/C
+    SLICE_X43Y52         FDRE (Prop_fdre_C_Q)         0.456     5.865 f  u_cpu/u_core/u_pc/pc_reg[12]/Q
+                         net (fo=4, routed)           0.991     6.856    u_cpu/u_core/u_pc/Q[10]
+    SLICE_X41Y52         LUT6 (Prop_lut6_I1_O)        0.124     6.980 f  u_cpu/u_core/u_pc/regs[1][31]_i_14/O
+                         net (fo=1, routed)           0.805     7.785    u_cpu/u_core/u_pc/regs[1][31]_i_14_n_0
+    SLICE_X43Y51         LUT6 (Prop_lut6_I1_O)        0.124     7.909 f  u_cpu/u_core/u_pc/regs[1][31]_i_3/O
+                         net (fo=113, routed)         0.469     8.378    u_cpu/u_core/u_pc/regs[1][31]_i_3_n_0
+    SLICE_X40Y51         LUT6 (Prop_lut6_I5_O)        0.124     8.502 r  u_cpu/u_core/u_pc/mem_reg_0_63_0_0_i_20/O
+                         net (fo=88, routed)          0.685     9.187    u_cpu/u_core/u_pc/mem_reg_0_63_0_0_i_20_n_0
+    SLICE_X40Y49         LUT3 (Prop_lut3_I2_O)        0.124     9.311 f  u_cpu/u_core/u_pc/mem_reg_0_63_0_0_i_25/O
+                         net (fo=17, routed)          1.157    10.468    u_cpu/u_core/u_rf/mem_reg_0_63_30_30_i_2
+    SLICE_X33Y55         LUT4 (Prop_lut4_I1_O)        0.124    10.592 f  u_cpu/u_core/u_rf/mem_reg_0_63_29_29_i_4/O
+                         net (fo=2, routed)           1.036    11.628    u_cpu/u_core/u_pc/result2_carry__2_i_6_0
+    SLICE_X39Y61         LUT6 (Prop_lut6_I3_O)        0.124    11.752 r  u_cpu/u_core/u_pc/mem_reg_0_63_29_29_i_2/O
+                         net (fo=4, routed)           1.098    12.849    u_cpu/u_dmem/mem_reg_0_63_29_29/D
+    SLICE_X32Y58         RAMS64E                                      r  u_cpu/u_dmem/mem_reg_0_63_29_29/SP/I
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                      8.000     8.000 r  <hidden>
+                         propagated clock network latency
+                                                      4.877    12.877    <hidden>
+                         clock pessimism              0.391    13.268    <hidden>
+                         clock uncertainty           -0.035    13.233    <hidden>
+    SLICE_X32Y58         RAMS64E (Setup_rams64e_CLK_I)
+                                                     -0.327    12.906    u_cpu/u_dmem/mem_reg_0_63_29_29/SP
+  -------------------------------------------------------------------
+                         required time                         12.906    <hidden>
+                         arrival time                         -12.849    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.056    <hidden>
+
+Slack (MET) :             0.104ns  (required time - arrival time)
+  Source:                 u_cpu/u_core/u_pc/pc_reg[12]/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk_pin  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            u_cpu/u_dmem/mem_reg_0_63_1_1/SP/I
+                            (rising edge-triggered cell RAMS64E clocked by sys_clk_pin  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (sys_clk_pin rise@8.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        7.389ns  (logic 1.200ns (16.241%)  route 6.189ns (83.759%))
+  Logic Levels:           6  (LUT2=1 LUT4=1 LUT6=4)
+  Clock Path Skew:        -0.141ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.877ns = ( 12.877 - 8.000 ) 
+    Source Clock Delay      (SCD):    5.409ns
+    Clock Pessimism Removal (CPR):    0.391ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  <hidden>
+                         propagated clock network latency
+                                                      5.409     5.409    <hidden>
+    SLICE_X43Y52         FDRE                         0.000     5.409 r  u_cpu/u_core/u_pc/pc_reg[12]/C
+    SLICE_X43Y52         FDRE (Prop_fdre_C_Q)         0.456     5.865 f  u_cpu/u_core/u_pc/pc_reg[12]/Q
+                         net (fo=4, routed)           0.991     6.856    u_cpu/u_core/u_pc/Q[10]
+    SLICE_X41Y52         LUT6 (Prop_lut6_I1_O)        0.124     6.980 f  u_cpu/u_core/u_pc/regs[1][31]_i_14/O
+                         net (fo=1, routed)           0.805     7.785    u_cpu/u_core/u_pc/regs[1][31]_i_14_n_0
+    SLICE_X43Y51         LUT6 (Prop_lut6_I1_O)        0.124     7.909 f  u_cpu/u_core/u_pc/regs[1][31]_i_3/O
+                         net (fo=113, routed)         0.817     8.726    u_cpu/u_core/u_pc/regs[1][31]_i_3_n_0
+    SLICE_X40Y49         LUT6 (Prop_lut6_I0_O)        0.124     8.850 f  u_cpu/u_core/u_pc/target0_carry__1_i_6/O
+                         net (fo=98, routed)          0.600     9.450    u_cpu/u_core/u_pc/target0_carry__1_i_6_n_0
+    SLICE_X36Y49         LUT4 (Prop_lut4_I0_O)        0.124     9.574 f  u_cpu/u_core/u_pc/mem_reg_0_63_1_1_i_6/O
+                         net (fo=1, routed)           0.667    10.241    u_cpu/u_core/u_pc/mem_reg_0_63_1_1_i_6_n_0
+    SLICE_X36Y49         LUT6 (Prop_lut6_I1_O)        0.124    10.365 f  u_cpu/u_core/u_pc/mem_reg_0_63_1_1_i_3/O
+                         net (fo=5, routed)           0.927    11.291    u_cpu/u_core/u_pc/mem_reg_0_63_1_1_i_3_n_0
+    SLICE_X42Y52         LUT2 (Prop_lut2_I1_O)        0.124    11.415 r  u_cpu/u_core/u_pc/mem_reg_0_63_1_1_i_1/O
+                         net (fo=2, routed)           1.383    12.798    u_cpu/u_dmem/mem_reg_0_63_1_1/D
+    SLICE_X32Y57         RAMS64E                                      r  u_cpu/u_dmem/mem_reg_0_63_1_1/SP/I
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                      8.000     8.000 r  <hidden>
+                         propagated clock network latency
+                                                      4.877    12.877    <hidden>
+                         clock pessimism              0.391    13.268    <hidden>
+                         clock uncertainty           -0.035    13.233    <hidden>
+    SLICE_X32Y57         RAMS64E (Setup_rams64e_CLK_I)
+                                                     -0.331    12.902    u_cpu/u_dmem/mem_reg_0_63_1_1/SP
+  -------------------------------------------------------------------
+                         required time                         12.902    <hidden>
+                         arrival time                         -12.798    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.104    <hidden>
+
+Slack (MET) :             0.243ns  (required time - arrival time)
+  Source:                 u_cpu/u_core/u_pc/pc_reg[12]/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk_pin  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            u_cpu/u_dmem/mem_reg_0_63_3_3/SP/I
+                            (rising edge-triggered cell RAMS64E clocked by sys_clk_pin  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (sys_clk_pin rise@8.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        7.255ns  (logic 1.200ns (16.541%)  route 6.055ns (83.459%))
+  Logic Levels:           6  (LUT2=1 LUT5=1 LUT6=4)
+  Clock Path Skew:        -0.140ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.878ns = ( 12.878 - 8.000 ) 
+    Source Clock Delay      (SCD):    5.409ns
+    Clock Pessimism Removal (CPR):    0.391ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  <hidden>
+                         propagated clock network latency
+                                                      5.409     5.409    <hidden>
+    SLICE_X43Y52         FDRE                         0.000     5.409 r  u_cpu/u_core/u_pc/pc_reg[12]/C
+    SLICE_X43Y52         FDRE (Prop_fdre_C_Q)         0.456     5.865 r  u_cpu/u_core/u_pc/pc_reg[12]/Q
+                         net (fo=4, routed)           0.991     6.856    u_cpu/u_core/u_pc/Q[10]
+    SLICE_X41Y52         LUT6 (Prop_lut6_I1_O)        0.124     6.980 r  u_cpu/u_core/u_pc/regs[1][31]_i_14/O
+                         net (fo=1, routed)           0.805     7.785    u_cpu/u_core/u_pc/regs[1][31]_i_14_n_0
+    SLICE_X43Y51         LUT6 (Prop_lut6_I1_O)        0.124     7.909 r  u_cpu/u_core/u_pc/regs[1][31]_i_3/O
+                         net (fo=113, routed)         0.817     8.726    u_cpu/u_core/u_pc/regs[1][31]_i_3_n_0
+    SLICE_X40Y49         LUT6 (Prop_lut6_I0_O)        0.124     8.850 r  u_cpu/u_core/u_pc/target0_carry__1_i_6/O
+                         net (fo=98, routed)          0.894     9.744    u_cpu/u_core/u_pc/target0_carry__1_i_6_n_0
+    SLICE_X41Y47         LUT5 (Prop_lut5_I2_O)        0.124     9.868 r  u_cpu/u_core/u_pc/mem_reg_0_63_3_3_i_4/O
+                         net (fo=1, routed)           0.433    10.301    u_cpu/u_core/u_pc/mem_reg_0_63_3_3_i_4_n_0
+    SLICE_X41Y47         LUT6 (Prop_lut6_I4_O)        0.124    10.425 f  u_cpu/u_core/u_pc/mem_reg_0_63_3_3_i_2/O
+                         net (fo=5, routed)           1.351    11.775    u_cpu/u_core/u_pc/regs_reg[3][3]
+    SLICE_X33Y53         LUT2 (Prop_lut2_I0_O)        0.124    11.899 r  u_cpu/u_core/u_pc/mem_reg_0_63_3_3_i_1/O
+                         net (fo=2, routed)           0.765    12.664    u_cpu/u_dmem/mem_reg_0_63_3_3/D
+    SLICE_X32Y56         RAMS64E                                      r  u_cpu/u_dmem/mem_reg_0_63_3_3/SP/I
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                      8.000     8.000 r  <hidden>
+                         propagated clock network latency
+                                                      4.878    12.878    <hidden>
+                         clock pessimism              0.391    13.269    <hidden>
+                         clock uncertainty           -0.035    13.234    <hidden>
+    SLICE_X32Y56         RAMS64E (Setup_rams64e_CLK_I)
+                                                     -0.327    12.907    u_cpu/u_dmem/mem_reg_0_63_3_3/SP
+  -------------------------------------------------------------------
+                         required time                         12.907    <hidden>
+                         arrival time                         -12.664    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.243    <hidden>
+
+Slack (MET) :             0.290ns  (required time - arrival time)
+  Source:                 u_div/tick_reg/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk_pin  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            u_cpu/u_dmem/mem_reg_0_63_31_31/SP/WE
+                            (rising edge-triggered cell RAMS64E clocked by sys_clk_pin  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (sys_clk_pin rise@8.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        6.955ns  (logic 0.828ns (11.905%)  route 6.127ns (88.095%))
+  Logic Levels:           3  (LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.191ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.878ns = ( 12.878 - 8.000 ) 
+    Source Clock Delay      (SCD):    5.346ns
+    Clock Pessimism Removal (CPR):    0.277ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  <hidden>
+                         propagated clock network latency
+                                                      5.346     5.346    <hidden>
+    SLICE_X33Y48         FDRE                         0.000     5.346 r  u_div/tick_reg/C
+    SLICE_X33Y48         FDRE (Prop_fdre_C_Q)         0.456     5.802 r  u_div/tick_reg/Q
+                         net (fo=32, routed)          2.869     8.671    u_cpu/u_core/u_pc/pc_reg[31]_1[0]
+    SLICE_X43Y56         LUT5 (Prop_lut5_I3_O)        0.124     8.795 r  u_cpu/u_core/u_pc/mem_reg_0_63_0_0_i_14/O
+                         net (fo=2, routed)           1.163     9.958    u_cpu/u_core/u_pc/dmem_we
+    SLICE_X39Y61         LUT6 (Prop_lut6_I1_O)        0.124    10.082 r  u_cpu/u_core/u_pc/regs[1][0]_i_2_comp_1/O
+                         net (fo=1, routed)           1.401    11.483    u_cpu/u_core/u_pc/regs[1][0]_i_2_n_0_repN_1
+    SLICE_X35Y58         LUT6 (Prop_lut6_I5_O)        0.124    11.607 r  u_cpu/u_core/u_pc/mem_reg_0_63_0_0_i_2_comp/O
+                         net (fo=32, routed)          0.694    12.301    u_cpu/u_dmem/mem_reg_0_63_31_31/WE
+    SLICE_X32Y56         RAMS64E                                      r  u_cpu/u_dmem/mem_reg_0_63_31_31/SP/WE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                      8.000     8.000 r  <hidden>
+                         propagated clock network latency
+                                                      4.878    12.878    <hidden>
+                         clock pessimism              0.277    13.155    <hidden>
+                         clock uncertainty           -0.035    13.120    <hidden>
+    SLICE_X32Y56         RAMS64E (Setup_rams64e_CLK_WE)
+                                                     -0.528    12.592    u_cpu/u_dmem/mem_reg_0_63_31_31/SP
+  -------------------------------------------------------------------
+                         required time                         12.592    <hidden>
+                         arrival time                         -12.301    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.290    <hidden>
+
+Slack (MET) :             0.290ns  (required time - arrival time)
+  Source:                 u_div/tick_reg/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk_pin  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            u_cpu/u_dmem/mem_reg_0_63_3_3/SP/WE
+                            (rising edge-triggered cell RAMS64E clocked by sys_clk_pin  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (sys_clk_pin rise@8.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        6.955ns  (logic 0.828ns (11.905%)  route 6.127ns (88.095%))
+  Logic Levels:           3  (LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.191ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.878ns = ( 12.878 - 8.000 ) 
+    Source Clock Delay      (SCD):    5.346ns
+    Clock Pessimism Removal (CPR):    0.277ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  <hidden>
+                         propagated clock network latency
+                                                      5.346     5.346    <hidden>
+    SLICE_X33Y48         FDRE                         0.000     5.346 r  u_div/tick_reg/C
+    SLICE_X33Y48         FDRE (Prop_fdre_C_Q)         0.456     5.802 r  u_div/tick_reg/Q
+                         net (fo=32, routed)          2.869     8.671    u_cpu/u_core/u_pc/pc_reg[31]_1[0]
+    SLICE_X43Y56         LUT5 (Prop_lut5_I3_O)        0.124     8.795 r  u_cpu/u_core/u_pc/mem_reg_0_63_0_0_i_14/O
+                         net (fo=2, routed)           1.163     9.958    u_cpu/u_core/u_pc/dmem_we
+    SLICE_X39Y61         LUT6 (Prop_lut6_I1_O)        0.124    10.082 r  u_cpu/u_core/u_pc/regs[1][0]_i_2_comp_1/O
+                         net (fo=1, routed)           1.401    11.483    u_cpu/u_core/u_pc/regs[1][0]_i_2_n_0_repN_1
+    SLICE_X35Y58         LUT6 (Prop_lut6_I5_O)        0.124    11.607 r  u_cpu/u_core/u_pc/mem_reg_0_63_0_0_i_2_comp/O
+                         net (fo=32, routed)          0.694    12.301    u_cpu/u_dmem/mem_reg_0_63_3_3/WE
+    SLICE_X32Y56         RAMS64E                                      r  u_cpu/u_dmem/mem_reg_0_63_3_3/SP/WE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                      8.000     8.000 r  <hidden>
+                         propagated clock network latency
+                                                      4.878    12.878    <hidden>
+                         clock pessimism              0.277    13.155    <hidden>
+                         clock uncertainty           -0.035    13.120    <hidden>
+    SLICE_X32Y56         RAMS64E (Setup_rams64e_CLK_WE)
+                                                     -0.528    12.592    u_cpu/u_dmem/mem_reg_0_63_3_3/SP
+  -------------------------------------------------------------------
+                         required time                         12.592    <hidden>
+                         arrival time                         -12.301    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.290    <hidden>
+
+Slack (MET) :             0.290ns  (required time - arrival time)
+  Source:                 u_div/tick_reg/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk_pin  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            u_cpu/u_dmem/mem_reg_0_63_4_4/SP/WE
+                            (rising edge-triggered cell RAMS64E clocked by sys_clk_pin  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (sys_clk_pin rise@8.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        6.955ns  (logic 0.828ns (11.905%)  route 6.127ns (88.095%))
+  Logic Levels:           3  (LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.191ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.878ns = ( 12.878 - 8.000 ) 
+    Source Clock Delay      (SCD):    5.346ns
+    Clock Pessimism Removal (CPR):    0.277ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  <hidden>
+                         propagated clock network latency
+                                                      5.346     5.346    <hidden>
+    SLICE_X33Y48         FDRE                         0.000     5.346 r  u_div/tick_reg/C
+    SLICE_X33Y48         FDRE (Prop_fdre_C_Q)         0.456     5.802 r  u_div/tick_reg/Q
+                         net (fo=32, routed)          2.869     8.671    u_cpu/u_core/u_pc/pc_reg[31]_1[0]
+    SLICE_X43Y56         LUT5 (Prop_lut5_I3_O)        0.124     8.795 r  u_cpu/u_core/u_pc/mem_reg_0_63_0_0_i_14/O
+                         net (fo=2, routed)           1.163     9.958    u_cpu/u_core/u_pc/dmem_we
+    SLICE_X39Y61         LUT6 (Prop_lut6_I1_O)        0.124    10.082 r  u_cpu/u_core/u_pc/regs[1][0]_i_2_comp_1/O
+                         net (fo=1, routed)           1.401    11.483    u_cpu/u_core/u_pc/regs[1][0]_i_2_n_0_repN_1
+    SLICE_X35Y58         LUT6 (Prop_lut6_I5_O)        0.124    11.607 r  u_cpu/u_core/u_pc/mem_reg_0_63_0_0_i_2_comp/O
+                         net (fo=32, routed)          0.694    12.301    u_cpu/u_dmem/mem_reg_0_63_4_4/WE
+    SLICE_X32Y56         RAMS64E                                      r  u_cpu/u_dmem/mem_reg_0_63_4_4/SP/WE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                      8.000     8.000 r  <hidden>
+                         propagated clock network latency
+                                                      4.878    12.878    <hidden>
+                         clock pessimism              0.277    13.155    <hidden>
+                         clock uncertainty           -0.035    13.120    <hidden>
+    SLICE_X32Y56         RAMS64E (Setup_rams64e_CLK_WE)
+                                                     -0.528    12.592    u_cpu/u_dmem/mem_reg_0_63_4_4/SP
+  -------------------------------------------------------------------
+                         required time                         12.592    <hidden>
+                         arrival time                         -12.301    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.290    <hidden>
+
+Slack (MET) :             0.290ns  (required time - arrival time)
+  Source:                 u_div/tick_reg/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk_pin  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            u_cpu/u_dmem/mem_reg_0_63_5_5/SP/WE
+                            (rising edge-triggered cell RAMS64E clocked by sys_clk_pin  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (sys_clk_pin rise@8.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        6.955ns  (logic 0.828ns (11.905%)  route 6.127ns (88.095%))
+  Logic Levels:           3  (LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.191ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.878ns = ( 12.878 - 8.000 ) 
+    Source Clock Delay      (SCD):    5.346ns
+    Clock Pessimism Removal (CPR):    0.277ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  <hidden>
+                         propagated clock network latency
+                                                      5.346     5.346    <hidden>
+    SLICE_X33Y48         FDRE                         0.000     5.346 r  u_div/tick_reg/C
+    SLICE_X33Y48         FDRE (Prop_fdre_C_Q)         0.456     5.802 r  u_div/tick_reg/Q
+                         net (fo=32, routed)          2.869     8.671    u_cpu/u_core/u_pc/pc_reg[31]_1[0]
+    SLICE_X43Y56         LUT5 (Prop_lut5_I3_O)        0.124     8.795 r  u_cpu/u_core/u_pc/mem_reg_0_63_0_0_i_14/O
+                         net (fo=2, routed)           1.163     9.958    u_cpu/u_core/u_pc/dmem_we
+    SLICE_X39Y61         LUT6 (Prop_lut6_I1_O)        0.124    10.082 r  u_cpu/u_core/u_pc/regs[1][0]_i_2_comp_1/O
+                         net (fo=1, routed)           1.401    11.483    u_cpu/u_core/u_pc/regs[1][0]_i_2_n_0_repN_1
+    SLICE_X35Y58         LUT6 (Prop_lut6_I5_O)        0.124    11.607 r  u_cpu/u_core/u_pc/mem_reg_0_63_0_0_i_2_comp/O
+                         net (fo=32, routed)          0.694    12.301    u_cpu/u_dmem/mem_reg_0_63_5_5/WE
+    SLICE_X32Y56         RAMS64E                                      r  u_cpu/u_dmem/mem_reg_0_63_5_5/SP/WE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                      8.000     8.000 r  <hidden>
+                         propagated clock network latency
+                                                      4.878    12.878    <hidden>
+                         clock pessimism              0.277    13.155    <hidden>
+                         clock uncertainty           -0.035    13.120    <hidden>
+    SLICE_X32Y56         RAMS64E (Setup_rams64e_CLK_WE)
+                                                     -0.528    12.592    u_cpu/u_dmem/mem_reg_0_63_5_5/SP
+  -------------------------------------------------------------------
+                         required time                         12.592    <hidden>
+                         arrival time                         -12.301    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.290    <hidden>
+
+Slack (MET) :             0.336ns  (required time - arrival time)
+  Source:                 u_div/tick_reg/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk_pin  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            u_cpu/u_dmem/mem_reg_0_63_6_6/SP/WE
+                            (rising edge-triggered cell RAMS64E clocked by sys_clk_pin  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (sys_clk_pin rise@8.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        6.910ns  (logic 0.828ns (11.983%)  route 6.082ns (88.017%))
+  Logic Levels:           3  (LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.191ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.878ns = ( 12.878 - 8.000 ) 
+    Source Clock Delay      (SCD):    5.346ns
+    Clock Pessimism Removal (CPR):    0.277ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  <hidden>
+                         propagated clock network latency
+                                                      5.346     5.346    <hidden>
+    SLICE_X33Y48         FDRE                         0.000     5.346 r  u_div/tick_reg/C
+    SLICE_X33Y48         FDRE (Prop_fdre_C_Q)         0.456     5.802 r  u_div/tick_reg/Q
+                         net (fo=32, routed)          2.869     8.671    u_cpu/u_core/u_pc/pc_reg[31]_1[0]
+    SLICE_X43Y56         LUT5 (Prop_lut5_I3_O)        0.124     8.795 r  u_cpu/u_core/u_pc/mem_reg_0_63_0_0_i_14/O
+                         net (fo=2, routed)           1.163     9.958    u_cpu/u_core/u_pc/dmem_we
+    SLICE_X39Y61         LUT6 (Prop_lut6_I1_O)        0.124    10.082 r  u_cpu/u_core/u_pc/regs[1][0]_i_2_comp_1/O
+                         net (fo=1, routed)           1.401    11.483    u_cpu/u_core/u_pc/regs[1][0]_i_2_n_0_repN_1
+    SLICE_X35Y58         LUT6 (Prop_lut6_I5_O)        0.124    11.607 r  u_cpu/u_core/u_pc/mem_reg_0_63_0_0_i_2_comp/O
+                         net (fo=32, routed)          0.649    12.256    u_cpu/u_dmem/mem_reg_0_63_6_6/WE
+    SLICE_X34Y55         RAMS64E                                      r  u_cpu/u_dmem/mem_reg_0_63_6_6/SP/WE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                      8.000     8.000 r  <hidden>
+                         propagated clock network latency
+                                                      4.878    12.878    <hidden>
+                         clock pessimism              0.277    13.155    <hidden>
+                         clock uncertainty           -0.035    13.120    <hidden>
+    SLICE_X34Y55         RAMS64E (Setup_rams64e_CLK_WE)
+                                                     -0.528    12.592    u_cpu/u_dmem/mem_reg_0_63_6_6/SP
+  -------------------------------------------------------------------
+                         required time                         12.592    <hidden>
+                         arrival time                         -12.256    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.336    <hidden>
+
+Slack (MET) :             0.336ns  (required time - arrival time)
+  Source:                 u_div/tick_reg/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk_pin  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            u_cpu/u_dmem/mem_reg_0_63_7_7/SP/WE
+                            (rising edge-triggered cell RAMS64E clocked by sys_clk_pin  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (sys_clk_pin rise@8.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        6.910ns  (logic 0.828ns (11.983%)  route 6.082ns (88.017%))
+  Logic Levels:           3  (LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.191ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.878ns = ( 12.878 - 8.000 ) 
+    Source Clock Delay      (SCD):    5.346ns
+    Clock Pessimism Removal (CPR):    0.277ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  <hidden>
+                         propagated clock network latency
+                                                      5.346     5.346    <hidden>
+    SLICE_X33Y48         FDRE                         0.000     5.346 r  u_div/tick_reg/C
+    SLICE_X33Y48         FDRE (Prop_fdre_C_Q)         0.456     5.802 r  u_div/tick_reg/Q
+                         net (fo=32, routed)          2.869     8.671    u_cpu/u_core/u_pc/pc_reg[31]_1[0]
+    SLICE_X43Y56         LUT5 (Prop_lut5_I3_O)        0.124     8.795 r  u_cpu/u_core/u_pc/mem_reg_0_63_0_0_i_14/O
+                         net (fo=2, routed)           1.163     9.958    u_cpu/u_core/u_pc/dmem_we
+    SLICE_X39Y61         LUT6 (Prop_lut6_I1_O)        0.124    10.082 r  u_cpu/u_core/u_pc/regs[1][0]_i_2_comp_1/O
+                         net (fo=1, routed)           1.401    11.483    u_cpu/u_core/u_pc/regs[1][0]_i_2_n_0_repN_1
+    SLICE_X35Y58         LUT6 (Prop_lut6_I5_O)        0.124    11.607 r  u_cpu/u_core/u_pc/mem_reg_0_63_0_0_i_2_comp/O
+                         net (fo=32, routed)          0.649    12.256    u_cpu/u_dmem/mem_reg_0_63_7_7/WE
+    SLICE_X34Y55         RAMS64E                                      r  u_cpu/u_dmem/mem_reg_0_63_7_7/SP/WE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                      8.000     8.000 r  <hidden>
+                         propagated clock network latency
+                                                      4.878    12.878    <hidden>
+                         clock pessimism              0.277    13.155    <hidden>
+                         clock uncertainty           -0.035    13.120    <hidden>
+    SLICE_X34Y55         RAMS64E (Setup_rams64e_CLK_WE)
+                                                     -0.528    12.592    u_cpu/u_dmem/mem_reg_0_63_7_7/SP
+  -------------------------------------------------------------------
+                         required time                         12.592    <hidden>
+                         arrival time                         -12.256    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.336    <hidden>
+
+Slack (MET) :             0.336ns  (required time - arrival time)
+  Source:                 u_div/tick_reg/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk_pin  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            u_cpu/u_dmem/mem_reg_0_63_8_8/SP/WE
+                            (rising edge-triggered cell RAMS64E clocked by sys_clk_pin  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (sys_clk_pin rise@8.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        6.910ns  (logic 0.828ns (11.983%)  route 6.082ns (88.017%))
+  Logic Levels:           3  (LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.191ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.878ns = ( 12.878 - 8.000 ) 
+    Source Clock Delay      (SCD):    5.346ns
+    Clock Pessimism Removal (CPR):    0.277ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  <hidden>
+                         propagated clock network latency
+                                                      5.346     5.346    <hidden>
+    SLICE_X33Y48         FDRE                         0.000     5.346 r  u_div/tick_reg/C
+    SLICE_X33Y48         FDRE (Prop_fdre_C_Q)         0.456     5.802 r  u_div/tick_reg/Q
+                         net (fo=32, routed)          2.869     8.671    u_cpu/u_core/u_pc/pc_reg[31]_1[0]
+    SLICE_X43Y56         LUT5 (Prop_lut5_I3_O)        0.124     8.795 r  u_cpu/u_core/u_pc/mem_reg_0_63_0_0_i_14/O
+                         net (fo=2, routed)           1.163     9.958    u_cpu/u_core/u_pc/dmem_we
+    SLICE_X39Y61         LUT6 (Prop_lut6_I1_O)        0.124    10.082 r  u_cpu/u_core/u_pc/regs[1][0]_i_2_comp_1/O
+                         net (fo=1, routed)           1.401    11.483    u_cpu/u_core/u_pc/regs[1][0]_i_2_n_0_repN_1
+    SLICE_X35Y58         LUT6 (Prop_lut6_I5_O)        0.124    11.607 r  u_cpu/u_core/u_pc/mem_reg_0_63_0_0_i_2_comp/O
+                         net (fo=32, routed)          0.649    12.256    u_cpu/u_dmem/mem_reg_0_63_8_8/WE
+    SLICE_X34Y55         RAMS64E                                      r  u_cpu/u_dmem/mem_reg_0_63_8_8/SP/WE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                      8.000     8.000 r  <hidden>
+                         propagated clock network latency
+                                                      4.878    12.878    <hidden>
+                         clock pessimism              0.277    13.155    <hidden>
+                         clock uncertainty           -0.035    13.120    <hidden>
+    SLICE_X34Y55         RAMS64E (Setup_rams64e_CLK_WE)
+                                                     -0.528    12.592    u_cpu/u_dmem/mem_reg_0_63_8_8/SP
+  -------------------------------------------------------------------
+                         required time                         12.592    <hidden>
+                         arrival time                         -12.256    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.336    <hidden>
+
+Slack (MET) :             0.336ns  (required time - arrival time)
+  Source:                 u_div/tick_reg/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk_pin  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            u_cpu/u_dmem/mem_reg_0_63_9_9/SP/WE
+                            (rising edge-triggered cell RAMS64E clocked by sys_clk_pin  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (sys_clk_pin rise@8.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        6.910ns  (logic 0.828ns (11.983%)  route 6.082ns (88.017%))
+  Logic Levels:           3  (LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.191ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.878ns = ( 12.878 - 8.000 ) 
+    Source Clock Delay      (SCD):    5.346ns
+    Clock Pessimism Removal (CPR):    0.277ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  <hidden>
+                         propagated clock network latency
+                                                      5.346     5.346    <hidden>
+    SLICE_X33Y48         FDRE                         0.000     5.346 r  u_div/tick_reg/C
+    SLICE_X33Y48         FDRE (Prop_fdre_C_Q)         0.456     5.802 r  u_div/tick_reg/Q
+                         net (fo=32, routed)          2.869     8.671    u_cpu/u_core/u_pc/pc_reg[31]_1[0]
+    SLICE_X43Y56         LUT5 (Prop_lut5_I3_O)        0.124     8.795 r  u_cpu/u_core/u_pc/mem_reg_0_63_0_0_i_14/O
+                         net (fo=2, routed)           1.163     9.958    u_cpu/u_core/u_pc/dmem_we
+    SLICE_X39Y61         LUT6 (Prop_lut6_I1_O)        0.124    10.082 r  u_cpu/u_core/u_pc/regs[1][0]_i_2_comp_1/O
+                         net (fo=1, routed)           1.401    11.483    u_cpu/u_core/u_pc/regs[1][0]_i_2_n_0_repN_1
+    SLICE_X35Y58         LUT6 (Prop_lut6_I5_O)        0.124    11.607 r  u_cpu/u_core/u_pc/mem_reg_0_63_0_0_i_2_comp/O
+                         net (fo=32, routed)          0.649    12.256    u_cpu/u_dmem/mem_reg_0_63_9_9/WE
+    SLICE_X34Y55         RAMS64E                                      r  u_cpu/u_dmem/mem_reg_0_63_9_9/SP/WE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                      8.000     8.000 r  <hidden>
+                         propagated clock network latency
+                                                      4.878    12.878    <hidden>
+                         clock pessimism              0.277    13.155    <hidden>
+                         clock uncertainty           -0.035    13.120    <hidden>
+    SLICE_X34Y55         RAMS64E (Setup_rams64e_CLK_WE)
+                                                     -0.528    12.592    u_cpu/u_dmem/mem_reg_0_63_9_9/SP
+  -------------------------------------------------------------------
+                         required time                         12.592    <hidden>
+                         arrival time                         -12.256    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.336    <hidden>
+
+Slack (MET) :             0.344ns  (required time - arrival time)
+  Source:                 u_cpu/u_core/u_pc/pc_reg[12]/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk_pin  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            u_cpu/led_reg_reg[3]/D
+                            (rising edge-triggered cell FDRE clocked by sys_clk_pin  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (sys_clk_pin rise@8.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        7.533ns  (logic 1.200ns (15.931%)  route 6.333ns (84.069%))
+  Logic Levels:           6  (LUT2=1 LUT5=1 LUT6=4)
+  Clock Path Skew:        -0.026ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.954ns = ( 12.954 - 8.000 ) 
+    Source Clock Delay      (SCD):    5.409ns
+    Clock Pessimism Removal (CPR):    0.429ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  <hidden>
+                         propagated clock network latency
+                                                      5.409     5.409    <hidden>
+    SLICE_X43Y52         FDRE                         0.000     5.409 r  u_cpu/u_core/u_pc/pc_reg[12]/C
+    SLICE_X43Y52         FDRE (Prop_fdre_C_Q)         0.456     5.865 r  u_cpu/u_core/u_pc/pc_reg[12]/Q
+                         net (fo=4, routed)           0.991     6.856    u_cpu/u_core/u_pc/Q[10]
+    SLICE_X41Y52         LUT6 (Prop_lut6_I1_O)        0.124     6.980 r  u_cpu/u_core/u_pc/regs[1][31]_i_14/O
+                         net (fo=1, routed)           0.805     7.785    u_cpu/u_core/u_pc/regs[1][31]_i_14_n_0
+    SLICE_X43Y51         LUT6 (Prop_lut6_I1_O)        0.124     7.909 r  u_cpu/u_core/u_pc/regs[1][31]_i_3/O
+                         net (fo=113, routed)         0.817     8.726    u_cpu/u_core/u_pc/regs[1][31]_i_3_n_0
+    SLICE_X40Y49         LUT6 (Prop_lut6_I0_O)        0.124     8.850 r  u_cpu/u_core/u_pc/target0_carry__1_i_6/O
+                         net (fo=98, routed)          0.894     9.744    u_cpu/u_core/u_pc/target0_carry__1_i_6_n_0
+    SLICE_X41Y47         LUT5 (Prop_lut5_I2_O)        0.124     9.868 r  u_cpu/u_core/u_pc/mem_reg_0_63_3_3_i_4/O
+                         net (fo=1, routed)           0.433    10.301    u_cpu/u_core/u_pc/mem_reg_0_63_3_3_i_4_n_0
+    SLICE_X41Y47         LUT6 (Prop_lut6_I4_O)        0.124    10.425 f  u_cpu/u_core/u_pc/mem_reg_0_63_3_3_i_2/O
+                         net (fo=5, routed)           1.351    11.775    u_cpu/u_core/u_pc/regs_reg[3][3]
+    SLICE_X33Y53         LUT2 (Prop_lut2_I0_O)        0.124    11.899 r  u_cpu/u_core/u_pc/mem_reg_0_63_3_3_i_1/O
+                         net (fo=2, routed)           1.043    12.942    u_cpu/dmem_wdata[3]
+    SLICE_X43Y56         FDRE                                         r  u_cpu/led_reg_reg[3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                      8.000     8.000 r  <hidden>
+                         propagated clock network latency
+                                                      4.954    12.954    <hidden>
+                         clock pessimism              0.429    13.383    <hidden>
+                         clock uncertainty           -0.035    13.348    <hidden>
+    SLICE_X43Y56         FDRE (Setup_fdre_C_D)       -0.062    13.286    u_cpu/led_reg_reg[3]
+  -------------------------------------------------------------------
+                         required time                         13.286    <hidden>
+                         arrival time                         -12.942    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.344    <hidden>
+
+Slack (MET) :             0.368ns  (required time - arrival time)
+  Source:                 rst_sync_reg/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk_pin  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            u_div/count_reg[0]/R
+                            (rising edge-triggered cell FDRE clocked by sys_clk_pin  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (sys_clk_pin rise@8.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        6.841ns  (logic 0.642ns (9.385%)  route 6.199ns (90.615%))
+  Logic Levels:           1  (LUT5=1)
+  Clock Path Skew:        -0.232ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.895ns = ( 12.895 - 8.000 ) 
+    Source Clock Delay      (SCD):    5.403ns
+    Clock Pessimism Removal (CPR):    0.277ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  <hidden>
+                         propagated clock network latency
+                                                      5.403     5.403    <hidden>
+    SLICE_X38Y61         FDRE                         0.000     5.403 r  rst_sync_reg/C
+    SLICE_X38Y61         FDRE (Prop_fdre_C_Q)         0.518     5.921 r  rst_sync_reg/Q
+                         net (fo=260, routed)         5.398    11.319    u_div/SR[0]
+    SLICE_X33Y48         LUT5 (Prop_lut5_I4_O)        0.124    11.443 r  u_div/count[0]_i_1/O
+                         net (fo=24, routed)          0.801    12.244    u_div/count[0]_i_1_n_0
+    SLICE_X32Y43         FDRE                                         r  u_div/count_reg[0]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                      8.000     8.000 r  <hidden>
+                         propagated clock network latency
+                                                      4.895    12.895    <hidden>
+                         clock pessimism              0.277    13.172    <hidden>
+                         clock uncertainty           -0.035    13.136    <hidden>
+    SLICE_X32Y43         FDRE (Setup_fdre_C_R)       -0.524    12.612    u_div/count_reg[0]
+  -------------------------------------------------------------------
+                         required time                         12.612    <hidden>
+                         arrival time                         -12.244    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.368    <hidden>
+
+Slack (MET) :             0.368ns  (required time - arrival time)
+  Source:                 rst_sync_reg/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk_pin  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            u_div/count_reg[1]/R
+                            (rising edge-triggered cell FDRE clocked by sys_clk_pin  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (sys_clk_pin rise@8.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        6.841ns  (logic 0.642ns (9.385%)  route 6.199ns (90.615%))
+  Logic Levels:           1  (LUT5=1)
+  Clock Path Skew:        -0.232ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.895ns = ( 12.895 - 8.000 ) 
+    Source Clock Delay      (SCD):    5.403ns
+    Clock Pessimism Removal (CPR):    0.277ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  <hidden>
+                         propagated clock network latency
+                                                      5.403     5.403    <hidden>
+    SLICE_X38Y61         FDRE                         0.000     5.403 r  rst_sync_reg/C
+    SLICE_X38Y61         FDRE (Prop_fdre_C_Q)         0.518     5.921 r  rst_sync_reg/Q
+                         net (fo=260, routed)         5.398    11.319    u_div/SR[0]
+    SLICE_X33Y48         LUT5 (Prop_lut5_I4_O)        0.124    11.443 r  u_div/count[0]_i_1/O
+                         net (fo=24, routed)          0.801    12.244    u_div/count[0]_i_1_n_0
+    SLICE_X32Y43         FDRE                                         r  u_div/count_reg[1]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                      8.000     8.000 r  <hidden>
+                         propagated clock network latency
+                                                      4.895    12.895    <hidden>
+                         clock pessimism              0.277    13.172    <hidden>
+                         clock uncertainty           -0.035    13.136    <hidden>
+    SLICE_X32Y43         FDRE (Setup_fdre_C_R)       -0.524    12.612    u_div/count_reg[1]
+  -------------------------------------------------------------------
+                         required time                         12.612    <hidden>
+                         arrival time                         -12.244    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.368    <hidden>
+
+Slack (MET) :             0.368ns  (required time - arrival time)
+  Source:                 rst_sync_reg/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk_pin  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            u_div/count_reg[2]/R
+                            (rising edge-triggered cell FDRE clocked by sys_clk_pin  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (sys_clk_pin rise@8.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        6.841ns  (logic 0.642ns (9.385%)  route 6.199ns (90.615%))
+  Logic Levels:           1  (LUT5=1)
+  Clock Path Skew:        -0.232ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.895ns = ( 12.895 - 8.000 ) 
+    Source Clock Delay      (SCD):    5.403ns
+    Clock Pessimism Removal (CPR):    0.277ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  <hidden>
+                         propagated clock network latency
+                                                      5.403     5.403    <hidden>
+    SLICE_X38Y61         FDRE                         0.000     5.403 r  rst_sync_reg/C
+    SLICE_X38Y61         FDRE (Prop_fdre_C_Q)         0.518     5.921 r  rst_sync_reg/Q
+                         net (fo=260, routed)         5.398    11.319    u_div/SR[0]
+    SLICE_X33Y48         LUT5 (Prop_lut5_I4_O)        0.124    11.443 r  u_div/count[0]_i_1/O
+                         net (fo=24, routed)          0.801    12.244    u_div/count[0]_i_1_n_0
+    SLICE_X32Y43         FDRE                                         r  u_div/count_reg[2]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                      8.000     8.000 r  <hidden>
+                         propagated clock network latency
+                                                      4.895    12.895    <hidden>
+                         clock pessimism              0.277    13.172    <hidden>
+                         clock uncertainty           -0.035    13.136    <hidden>
+    SLICE_X32Y43         FDRE (Setup_fdre_C_R)       -0.524    12.612    u_div/count_reg[2]
+  -------------------------------------------------------------------
+                         required time                         12.612    <hidden>
+                         arrival time                         -12.244    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.368    <hidden>
+
+Slack (MET) :             0.368ns  (required time - arrival time)
+  Source:                 rst_sync_reg/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk_pin  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            u_div/count_reg[3]/R
+                            (rising edge-triggered cell FDRE clocked by sys_clk_pin  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (sys_clk_pin rise@8.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        6.841ns  (logic 0.642ns (9.385%)  route 6.199ns (90.615%))
+  Logic Levels:           1  (LUT5=1)
+  Clock Path Skew:        -0.232ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.895ns = ( 12.895 - 8.000 ) 
+    Source Clock Delay      (SCD):    5.403ns
+    Clock Pessimism Removal (CPR):    0.277ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  <hidden>
+                         propagated clock network latency
+                                                      5.403     5.403    <hidden>
+    SLICE_X38Y61         FDRE                         0.000     5.403 r  rst_sync_reg/C
+    SLICE_X38Y61         FDRE (Prop_fdre_C_Q)         0.518     5.921 r  rst_sync_reg/Q
+                         net (fo=260, routed)         5.398    11.319    u_div/SR[0]
+    SLICE_X33Y48         LUT5 (Prop_lut5_I4_O)        0.124    11.443 r  u_div/count[0]_i_1/O
+                         net (fo=24, routed)          0.801    12.244    u_div/count[0]_i_1_n_0
+    SLICE_X32Y43         FDRE                                         r  u_div/count_reg[3]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                      8.000     8.000 r  <hidden>
+                         propagated clock network latency
+                                                      4.895    12.895    <hidden>
+                         clock pessimism              0.277    13.172    <hidden>
+                         clock uncertainty           -0.035    13.136    <hidden>
+    SLICE_X32Y43         FDRE (Setup_fdre_C_R)       -0.524    12.612    u_div/count_reg[3]
+  -------------------------------------------------------------------
+                         required time                         12.612    <hidden>
+                         arrival time                         -12.244    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.368    <hidden>
+
+Slack (MET) :             0.371ns  (required time - arrival time)
+  Source:                 u_cpu/u_core/u_pc/pc_reg[12]/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk_pin  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            u_cpu/u_dmem/mem_reg_0_63_2_2/SP/I
+                            (rising edge-triggered cell RAMS64E clocked by sys_clk_pin  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (sys_clk_pin rise@8.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        7.117ns  (logic 1.200ns (16.860%)  route 5.917ns (83.140%))
+  Logic Levels:           6  (LUT2=1 LUT5=1 LUT6=4)
+  Clock Path Skew:        -0.141ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.877ns = ( 12.877 - 8.000 ) 
+    Source Clock Delay      (SCD):    5.409ns
+    Clock Pessimism Removal (CPR):    0.391ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  <hidden>
+                         propagated clock network latency
+                                                      5.409     5.409    <hidden>
+    SLICE_X43Y52         FDRE                         0.000     5.409 r  u_cpu/u_core/u_pc/pc_reg[12]/C
+    SLICE_X43Y52         FDRE (Prop_fdre_C_Q)         0.456     5.865 r  u_cpu/u_core/u_pc/pc_reg[12]/Q
+                         net (fo=4, routed)           0.991     6.856    u_cpu/u_core/u_pc/Q[10]
+    SLICE_X41Y52         LUT6 (Prop_lut6_I1_O)        0.124     6.980 r  u_cpu/u_core/u_pc/regs[1][31]_i_14/O
+                         net (fo=1, routed)           0.805     7.785    u_cpu/u_core/u_pc/regs[1][31]_i_14_n_0
+    SLICE_X43Y51         LUT6 (Prop_lut6_I1_O)        0.124     7.909 r  u_cpu/u_core/u_pc/regs[1][31]_i_3/O
+                         net (fo=113, routed)         0.817     8.726    u_cpu/u_core/u_pc/regs[1][31]_i_3_n_0
+    SLICE_X40Y49         LUT6 (Prop_lut6_I0_O)        0.124     8.850 r  u_cpu/u_core/u_pc/target0_carry__1_i_6/O
+                         net (fo=98, routed)          1.027     9.877    u_cpu/u_core/u_pc/target0_carry__1_i_6_n_0
+    SLICE_X40Y48         LUT5 (Prop_lut5_I2_O)        0.124    10.001 r  u_cpu/u_core/u_pc/mem_reg_0_63_2_2_i_4/O
+                         net (fo=1, routed)           0.312    10.313    u_cpu/u_core/u_pc/mem_reg_0_63_2_2_i_4_n_0
+    SLICE_X39Y49         LUT6 (Prop_lut6_I4_O)        0.124    10.437 f  u_cpu/u_core/u_pc/mem_reg_0_63_2_2_i_2/O
+                         net (fo=5, routed)           0.953    11.390    u_cpu/u_core/u_pc/regs_reg[3][2]
+    SLICE_X34Y50         LUT2 (Prop_lut2_I0_O)        0.124    11.514 r  u_cpu/u_core/u_pc/mem_reg_0_63_2_2_i_1/O
+                         net (fo=2, routed)           1.013    12.527    u_cpu/u_dmem/mem_reg_0_63_2_2/D
+    SLICE_X32Y58         RAMS64E                                      r  u_cpu/u_dmem/mem_reg_0_63_2_2/SP/I
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                      8.000     8.000 r  <hidden>
+                         propagated clock network latency
+                                                      4.877    12.877    <hidden>
+                         clock pessimism              0.391    13.268    <hidden>
+                         clock uncertainty           -0.035    13.233    <hidden>
+    SLICE_X32Y58         RAMS64E (Setup_rams64e_CLK_I)
+                                                     -0.335    12.898    u_cpu/u_dmem/mem_reg_0_63_2_2/SP
+  -------------------------------------------------------------------
+                         required time                         12.898    <hidden>
+                         arrival time                         -12.527    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.371    <hidden>
+
+Slack (MET) :             0.393ns  (required time - arrival time)
+  Source:                 u_div/tick_reg/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk_pin  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            u_cpu/u_dmem/mem_reg_0_63_28_28/SP/WE
+                            (rising edge-triggered cell RAMS64E clocked by sys_clk_pin  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (sys_clk_pin rise@8.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        6.852ns  (logic 0.828ns (12.084%)  route 6.024ns (87.916%))
+  Logic Levels:           3  (LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.192ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.877ns = ( 12.877 - 8.000 ) 
+    Source Clock Delay      (SCD):    5.346ns
+    Clock Pessimism Removal (CPR):    0.277ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  <hidden>
+                         propagated clock network latency
+                                                      5.346     5.346    <hidden>
+    SLICE_X33Y48         FDRE                         0.000     5.346 r  u_div/tick_reg/C
+    SLICE_X33Y48         FDRE (Prop_fdre_C_Q)         0.456     5.802 r  u_div/tick_reg/Q
+                         net (fo=32, routed)          2.869     8.671    u_cpu/u_core/u_pc/pc_reg[31]_1[0]
+    SLICE_X43Y56         LUT5 (Prop_lut5_I3_O)        0.124     8.795 r  u_cpu/u_core/u_pc/mem_reg_0_63_0_0_i_14/O
+                         net (fo=2, routed)           1.163     9.958    u_cpu/u_core/u_pc/dmem_we
+    SLICE_X39Y61         LUT6 (Prop_lut6_I1_O)        0.124    10.082 r  u_cpu/u_core/u_pc/regs[1][0]_i_2_comp_1/O
+                         net (fo=1, routed)           1.401    11.483    u_cpu/u_core/u_pc/regs[1][0]_i_2_n_0_repN_1
+    SLICE_X35Y58         LUT6 (Prop_lut6_I5_O)        0.124    11.607 r  u_cpu/u_core/u_pc/mem_reg_0_63_0_0_i_2_comp/O
+                         net (fo=32, routed)          0.591    12.198    u_cpu/u_dmem/mem_reg_0_63_28_28/WE
+    SLICE_X32Y58         RAMS64E                                      r  u_cpu/u_dmem/mem_reg_0_63_28_28/SP/WE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                      8.000     8.000 r  <hidden>
+                         propagated clock network latency
+                                                      4.877    12.877    <hidden>
+                         clock pessimism              0.277    13.154    <hidden>
+                         clock uncertainty           -0.035    13.119    <hidden>
+    SLICE_X32Y58         RAMS64E (Setup_rams64e_CLK_WE)
+                                                     -0.528    12.591    u_cpu/u_dmem/mem_reg_0_63_28_28/SP
+  -------------------------------------------------------------------
+                         required time                         12.591    <hidden>
+                         arrival time                         -12.198    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.393    <hidden>
+
+Slack (MET) :             0.393ns  (required time - arrival time)
+  Source:                 u_div/tick_reg/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk_pin  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            u_cpu/u_dmem/mem_reg_0_63_29_29/SP/WE
+                            (rising edge-triggered cell RAMS64E clocked by sys_clk_pin  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (sys_clk_pin rise@8.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        6.852ns  (logic 0.828ns (12.084%)  route 6.024ns (87.916%))
+  Logic Levels:           3  (LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.192ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.877ns = ( 12.877 - 8.000 ) 
+    Source Clock Delay      (SCD):    5.346ns
+    Clock Pessimism Removal (CPR):    0.277ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  <hidden>
+                         propagated clock network latency
+                                                      5.346     5.346    <hidden>
+    SLICE_X33Y48         FDRE                         0.000     5.346 r  u_div/tick_reg/C
+    SLICE_X33Y48         FDRE (Prop_fdre_C_Q)         0.456     5.802 r  u_div/tick_reg/Q
+                         net (fo=32, routed)          2.869     8.671    u_cpu/u_core/u_pc/pc_reg[31]_1[0]
+    SLICE_X43Y56         LUT5 (Prop_lut5_I3_O)        0.124     8.795 r  u_cpu/u_core/u_pc/mem_reg_0_63_0_0_i_14/O
+                         net (fo=2, routed)           1.163     9.958    u_cpu/u_core/u_pc/dmem_we
+    SLICE_X39Y61         LUT6 (Prop_lut6_I1_O)        0.124    10.082 r  u_cpu/u_core/u_pc/regs[1][0]_i_2_comp_1/O
+                         net (fo=1, routed)           1.401    11.483    u_cpu/u_core/u_pc/regs[1][0]_i_2_n_0_repN_1
+    SLICE_X35Y58         LUT6 (Prop_lut6_I5_O)        0.124    11.607 r  u_cpu/u_core/u_pc/mem_reg_0_63_0_0_i_2_comp/O
+                         net (fo=32, routed)          0.591    12.198    u_cpu/u_dmem/mem_reg_0_63_29_29/WE
+    SLICE_X32Y58         RAMS64E                                      r  u_cpu/u_dmem/mem_reg_0_63_29_29/SP/WE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                      8.000     8.000 r  <hidden>
+                         propagated clock network latency
+                                                      4.877    12.877    <hidden>
+                         clock pessimism              0.277    13.154    <hidden>
+                         clock uncertainty           -0.035    13.119    <hidden>
+    SLICE_X32Y58         RAMS64E (Setup_rams64e_CLK_WE)
+                                                     -0.528    12.591    u_cpu/u_dmem/mem_reg_0_63_29_29/SP
+  -------------------------------------------------------------------
+                         required time                         12.591    <hidden>
+                         arrival time                         -12.198    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.393    <hidden>
+
+Slack (MET) :             0.393ns  (required time - arrival time)
+  Source:                 u_div/tick_reg/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk_pin  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            u_cpu/u_dmem/mem_reg_0_63_2_2/SP/WE
+                            (rising edge-triggered cell RAMS64E clocked by sys_clk_pin  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             sys_clk_pin
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (sys_clk_pin rise@8.000ns - sys_clk_pin rise@0.000ns)
+  Data Path Delay:        6.852ns  (logic 0.828ns (12.084%)  route 6.024ns (87.916%))
+  Logic Levels:           3  (LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.192ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.877ns = ( 12.877 - 8.000 ) 
+    Source Clock Delay      (SCD):    5.346ns
+    Clock Pessimism Removal (CPR):    0.277ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk_pin rise edge)
+                                                      0.000     0.000 r  <hidden>
+                         propagated clock network latency
+                                                      5.346     5.346    <hidden>
+    SLICE_X33Y48         FDRE                         0.000     5.346 r  u_div/tick_reg/C
+    SLICE_X33Y48         FDRE (Prop_fdre_C_Q)         0.456     5.802 r  u_div/tick_reg/Q
+                         net (fo=32, routed)          2.869     8.671    u_cpu/u_core/u_pc/pc_reg[31]_1[0]
+    SLICE_X43Y56         LUT5 (Prop_lut5_I3_O)        0.124     8.795 r  u_cpu/u_core/u_pc/mem_reg_0_63_0_0_i_14/O
+                         net (fo=2, routed)           1.163     9.958    u_cpu/u_core/u_pc/dmem_we
+    SLICE_X39Y61         LUT6 (Prop_lut6_I1_O)        0.124    10.082 r  u_cpu/u_core/u_pc/regs[1][0]_i_2_comp_1/O
+                         net (fo=1, routed)           1.401    11.483    u_cpu/u_core/u_pc/regs[1][0]_i_2_n_0_repN_1
+    SLICE_X35Y58         LUT6 (Prop_lut6_I5_O)        0.124    11.607 r  u_cpu/u_core/u_pc/mem_reg_0_63_0_0_i_2_comp/O
+                         net (fo=32, routed)          0.591    12.198    u_cpu/u_dmem/mem_reg_0_63_2_2/WE
+    SLICE_X32Y58         RAMS64E                                      r  u_cpu/u_dmem/mem_reg_0_63_2_2/SP/WE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk_pin rise edge)
+                                                      8.000     8.000 r  <hidden>
+                         propagated clock network latency
+                                                      4.877    12.877    <hidden>
+                         clock pessimism              0.277    13.154    <hidden>
+                         clock uncertainty           -0.035    13.119    <hidden>
+    SLICE_X32Y58         RAMS64E (Setup_rams64e_CLK_WE)
+                                                     -0.528    12.591    u_cpu/u_dmem/mem_reg_0_63_2_2/SP
+  -------------------------------------------------------------------
+                         required time                         12.591    <hidden>
+                         arrival time                         -12.198    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.393    <hidden>
+
+
+
+
