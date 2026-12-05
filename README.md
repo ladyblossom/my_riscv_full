@@ -1,45 +1,95 @@
-# MNE303 P1 - Small RISC-V Processor (RTL to GDS)
+# MNE303 P1 — Small RISC-V Processor (RTL to GDS)
 
-32-bit, single-cycle RISC-V processor implementing a 15-instruction RV32I subset
-(ADD SUB AND OR XOR SLT, ADDI ANDI ORI, LW SW, BEQ BNE JAL, LUI), taken through
-simulation, FPGA prototyping (Vivado) and ASIC implementation (Yosys + OpenLane,
-SkyWater SKY130).
+**32-bit Single-Cycle RISC-V Processor — FPGA Prototyping and ASIC Physical Implementation**
 
-Course: MNE303 Digital IC Design. Deadline 13 Dec 2026, presentation 15 Dec 2026.
+## Project Overview
 
-## Quick start (Ubuntu / WSL, from the project root)
+This project implements a 32-bit, single-cycle RISC-V processor supporting a 15-instruction subset of RV32I:
 
-```bash
-cd ~/my_riscv
-python3 run_sim.py          # compile + run all testbenches, prints PASS/FAIL
-python3 run_sim.py -v       # same, with the full simulator output
-gtkwave sim/waves/tb_riscv.vcd &
-```
+- **Arithmetic and logical:** ADD, SUB, AND, OR, XOR, SLT
+- **Immediate operations:** ADDI, ANDI, ORI
+- **Memory operations:** LW, SW
+- **Control flow:** BEQ, BNE, JAL
+- **Upper immediate:** LUI
 
-Rebuild the machine code after editing an assembly file:
+The processor was developed in Verilog and taken through functional simulation, FPGA implementation using AMD Vivado, and ASIC physical implementation using LibreLane and the IHP SG13G2 process design kit.
 
-```bash
-python3 scripts/assemble.py firmware/program.s     # writes program.hex and program.lst
-python3 scripts/rv_model.py firmware/program.hex   # independent reference-model result
-```
+ 
+**Academic Year:** 2026–2027  
 
-## Layout
+## Project Structure
 
-| Folder | Content |
+| Directory | Description |
 |---|---|
-| `rtl/` | synthesizable Verilog-2001 (compiled with `iverilog -g2012`) |
-| `tb/` | self-checking testbenches |
-| `firmware/` | assembly (`.s`), machine code (`.hex`), listings (`.lst`) |
-| `scripts/` | assembler, reference model, helper shell scripts |
-| `sim/waves/` | VCD waveforms written by the testbenches |
-| `constraints/`, `fpga/` | FPGA constraints and Vivado flow |
-| `openlane/`, `asic/` | ASIC flow configuration and results |
-| `docs/` | architecture, verification and implementation documents |
+| `rtl/` | Processor RTL modules |
+| `tb/` | Verilog testbenches |
+| `firmware/` | Assembly programs, machine code and listings |
+| `scripts/` | Simulation and development helper scripts |
+| `sim/waves/` | Simulation waveforms (VCD) |
+| `fpga/` | FPGA constraints, Vivado project, reports and bitstream |
+| `asic/` | ASIC configuration, physical design results and reports |
+| `docs/` | Architecture, verification and implementation documentation |
+
+## Quick Start — Simulation
+
+Run these commands from the project root in Ubuntu/WSL:
+
+```bash
+cd ~/my_riscv_full
+
+# Run all testbenches
+python3 run_sim.py
+
+# Run with detailed simulator output
+python3 run_sim.py -v
+
+# Open the processor waveform
+gtkwave sim/waves/tb_riscv.vcd
+```
+
+Rebuild machine code after modifying an assembly program:
+
+```bash
+python3 scripts/assemble.py firmware/program.s
+python3 scripts/rv_model.py firmware/program.hex
+```
+
+## FPGA Implementation
+
+The processor was implemented for the **Digilent Zybo Z7-10** using AMD Vivado.
+
+The repository includes:
+- Vivado project (`.xpr`)
+- FPGA RTL sources and XDC constraints
+- Generated FPGA bitstream (`.bit`)
+- Synthesis and implementation reports
+- Timing, utilization, power and DRC reports
+
+## ASIC Implementation
+
+The ASIC flow uses:
+
+- **RTL synthesis:** Yosys
+- **Physical design flow:** LibreLane
+- **Process design kit:** IHP SG13G2
+
+The repository includes:
+- ASIC configuration files
+- Final GDS layout
+- Timing reports across fast, typical and slow corners
+- Setup and hold timing results
+- DRC and LVS reports
+- Area and power reports
+- Final layout screenshots
 
 ## Documentation
 
-- `docs/architecture.md` - architecture, instruction encodings, memory map
-- `docs/verification.md` - verification plan and measured results
-- `docs/implementation.md` - FPGA and ASIC implementation results
+- `docs/architecture.md` — Processor architecture, instruction encodings and memory map
+- `docs/verification.md` — Verification methodology, testbenches and simulation results
+- `docs/implementation.md` — FPGA and ASIC implementation results
 
-Only results produced by running the tools are recorded as results.
+## Final Deliverables
+
+The repository contains the RTL source code, testbenches, simulation waveforms, firmware, FPGA implementation files, ASIC physical design results, reports and layout evidence.
+
+**Note:** Reported implementation metrics are tool-generated estimates and results, not measurements from fabricated silicon.
